@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Hamidah 🪻</title>
+    <!-- Google Fonts untuk font aesthetic & kasual -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Amiri:ital@1&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-pastel: #F4EEFF;
+            --primary-purple: #DCD6F7;
+            --deep-purple: #A6B1E1;
+            --text-dark: #424874;
+            --gold: #D4AF37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-pastel);
+            color: var(--text-dark);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Canvas untuk Hujan Confetti */
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Animasi Bunga Melayang di Background */
+        .bg-animation-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-flower {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: floatUp 12s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Real-time Current Date Element */
+        .live-date {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 6px 14px;
+            border-radius: 12px;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Music Player Controller */
+        .music-ctrl {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(66, 72, 116, 0.1);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        .music-ctrl:active { transform: scale(0.9); }
+
+        /* Wadah Utama Slide */
+        .slider-container {
+            width: 90%;
+            max-width: 450px;
+            height: 80vh;
+            position: relative;
+            perspective: 1000px;
+            z-index: 5;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 35px rgba(66, 72, 116, 0.05);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Tipografi & Konten */
+        .date-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--deep-purple);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin: 15px 0;
+            direction: rtl;
+        }
+
+        /* Real-time Age Timer Dashboard */
+        .timer-dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin: 15px 0;
+        }
+        .timer-slot {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 10px 5px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .timer-num {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .timer-label {
+            font-size: 0.7rem;
+            color: var(--deep-purple);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* Tombol Navigasi */
+        .btn {
+            background: var(--primary-purple);
+            color: var(--text-dark);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 12px 28px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(220, 214, 247, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .btn:active { transform: scale(0.95); }
+
+        /* Game Interaktif Bunga Lavender */
+        .game-box {
+            margin: 20px 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .pot {
+            font-size: 3.5rem;
+            margin-top: 10px;
+            position: relative;
+        }
+        .flower {
+            font-size: 0rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .water-btn {
+            background: #A6B1E1;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Kotak Surat Glassmorphism */
+        .letter-box {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px dashed var(--deep-purple);
+            border-radius: 20px;
+            padding: 20px 15px;
+            width: 100%;
+            max-height: 220px;
+            overflow-y: auto;
+            text-align: left;
+            margin-top: 10px;
+        }
+        .signature {
+            text-align: right;
+            font-style: italic;
+            font-weight: 600;
+            margin-top: 15px;
+            color: var(--deep-purple);
+        }
+
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            bottom: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--deep-purple);
+            opacity: 0.6;
+            z-index: 100;
+            font-family: 'Quicksand', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Real-time Current Date Panel -->
+    <div class="live-date" id="current-date">16 Juni 2026</div>
+
+    <!-- Musik Latar (Instrumen Kotak Musik/Lofi Lembut) -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+    </audio>
+    <div class="music-ctrl" onclick="toggleMusic()">🎵</div>
+
+    <!-- Canvas Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Kontainer Elemen Bunga Melayang Sekitar Background -->
+    <div class="bg-animation-container" id="bg-flowers"></div>
+
+    <div class="slider-container">
+
+        <!-- Slide 1: Pembuka -->
+        <div class="slide active">
+            <div class="date-tag">Refleksi Hari Ini</div>
+            <h2>Hamidah 🪻✨</h2>
+            <p>Hari ini sengaja dibikin halaman kecil ini khusus buat kamu. Nggak ada perayaan yang heboh gimana-gimana, cuma sekadar intermeso biar bisa luangin waktu sebentar buat refleksi diri. 💜</p>
+            <button class="btn" onclick="nextSlide()">Mulai Kursor 💜</button>
+        </div>
+
+        <!-- Slide 2: Timer Berjalan Real Time -->
+        <div class="slide">
+            <h2>Waktu Terus Berjalan... ⏳</h2>
+            <p>Sejak kamu lahir pada tanggal 16 Juni 2003, bumi telah berputar dan waktu berjalan tanpa henti sampai detik ini:</p>
+            
+            <!-- Dashboard Tracker Waktu Hidup -->
+            <div class="timer-dashboard">
+                <div class="timer-slot"><div class="timer-num" id="years-val">0</div><div class="timer-label">Tahun</div></div>
+                <div class="timer-slot"><div class="timer-num" id="days-val">0</div><div class="timer-label">Hari</div></div>
+                <div class="timer-slot"><div class="timer-num" id="hours-val">0</div><div class="timer-label">Jam</div></div>
+                <div class="timer-slot"><div class="timer-num" id="mins-val">0</div><div class="timer-label">Menit</div></div>
+                <div class="timer-slot" style="grid-column: span 2;"><div class="timer-num" id="secs-val">0</div><div class="timer-label">Detik</div></div>
+            </div>
+
+            <p style="font-size:0.85rem; color:var(--deep-purple);">Angka di atas adalah bukti nyata seberapa tangguh kamu melangkah sejauh ini.</p>
+            <button class="btn" onclick="nextSlide()">Lanjut... ✨</button>
+        </div>
+
+        <!-- Slide 3: Apresiasi Anak Pertama -->
+        <div class="slide">
+            <h2>Buat si Kakak Pertama... 👑</h2>
+            <p>Harus diakui, jadi anak sulung itu emang ada tanggung jawab tersendiri. Harus bisa diandalkan, jadi contoh buat adik-adik, dan kadang nahan capek sendiri tanpa banyak ngeluh. Tapi mantapnya, kamu tetep konsisten berjalan sampai sejauh ini. Itu pencapaian yang patut diapresiasi. 👍💜</p>
+            <button class="btn" onclick="nextSlide()">Next ✨</button>
+        </div>
+
+        <!-- Slide 4: Nasihat Halus -->
+        <div class="slide">
+            <h2>Sedikit Catatan Kecil... 💡</h2>
+            <p>Tumbuh jadi lebih dewasa bukan berarti harus selalu kaku atau langsung paham semua hal. Jalanin aja prosesnya, dan jangan terlalu menuntut kesempurnaan dari diri sendiri. Kasih jeda kalau emang lelah, terus lanjut jalan lagi. 🌸</p>
+            <button class="btn" onclick="nextSlide()">Lanjut ✨</button>
+        </div>
+
+        <!-- Slide 5: Pengingat Orang Tua -->
+        <div class="slide">
+            <h2>Satu Hal Penting Hari Ini... 🏡🌟</h2>
+            <p>Di sela-sela rutinitas hari ini, jangan lupa buat sempetin berterima kasih sama <b>Ummi</b> dan <b>Abah</b>. Mau itu ngobrol langsung atau lewat chat kalau lagi nggak satu tempat. Karena bagaimanapun, berkah langkah dan kekuatanmu hari ini nggak lepas dari support serta doa-doa tulus mereka. 💕</p>
+            <button class="btn" onclick="nextSlide()">Lanjut Ke Game 💜</button>
+        </div>
+
+        <!-- Slide 6: Mini Game Interaktif -->
+        <div class="slide">
+            <h2>Mekarkan Bunga Lavender 🪻</h2>
+            <p>Sama kayak proses kedewasaan, semuanya butuh dirawat pelan-pelan. Coba klik tombol buat siram pot di bawah ini sampai mekar! 💧</p>
+            <div class="game-box">
+                <div class="flower" id="lavender">🪻</div>
+                <div class="pot">🪴</div>
+                <button class="water-btn" onclick="waterFlower()">Siram Tanaman 💧</button>
+            </div>
+            <button class="btn" id="game-next-btn" style="display:none;" onclick="nextSlide()">Lihat Catatan Akhir 💌</button>
+        </div>
+
+        <!-- Slide 7: Surat dari Ruqoyyah & Doa Arab -->
+        <div class="slide">
+            <div class="arabic">بَارَكَ اللَّهُ فِيْكِ</div>
+            <p style="font-size:0.85rem; color:var(--gold); font-weight:700;">Semoga Allah senantiasa melimpahkan berkah-Nya untukmu, Hamidah. 💜</p>
+            <div class="letter-box">
+                <p>Semoga di langkah yang baru ini, kamu makin dimudahkan dalam segala urusan, diluaskan hatinya, dan apa yang dicita-citakan bisa tercapai satu per satu. Tetap semangat menjalani proses kedewasaan ini, ya.</p>
+                <div class="signature">Ditulis oleh Ruqoyyah 🌸</div>
+            </div>
+            <button class="btn" onclick="resetSlide()">Ulangi Slide 🔄</button>
+        </div>
+
+    </div>
+
+    <!-- Watermark Brand Kreatif -->
+    <div class="watermark">space | by.fuya</div>
+
+    <script>
+        // Sistem Navigasi Slide
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide++;
+            slides[currentSlide].classList.add('active');
+            
+            if(currentSlide === slides.length - 1) {
+                initConfetti(150);
+            }
+        }
+
+        function resetSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = 0;
+            slides[currentSlide].classList.add('active');
+            waterCount = 0;
+            document.getElementById('lavender').style.fontSize = '0rem';
+            document.getElementById('game-next-btn').style.display = 'none';
+        }
+
+        // Kontrol Musik Latar
+        const music = document.getElementById('bg-music');
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                document.querySelector('.music-ctrl').textContent = '🎵';
+            } else {
+                music.pause();
+                document.querySelector('.music-ctrl').textContent = '🔇';
+            }
+        }
+
+        // Mini Game Siram Bunga
+        let waterCount = 0;
+        function waterFlower() {
+            waterCount++;
+            const lavender = document.getElementById('lavender');
+            
+            if(waterCount === 1) {
+                lavender.style.fontSize = '1.5rem';
+                initConfetti(10);
+            } else if(waterCount === 2) {
+                lavender.style.fontSize = '2.5rem';
+                initConfetti(20);
+            } else if(waterCount >= 3) {
+                lavender.style.fontSize = '4rem';
+                initConfetti(80); 
+                document.getElementById('game-next-btn').style.display = 'inline-block';
+            }
+        }
+
+        // --- SISTEM PEMBUATAN ELEMEN BUNGA BACKGROUND MELAYANG ---
+        const flowerContainer = document.getElementById('bg-flowers');
+        const flowerIcons = ['🪻', '🌸', '💜', '🍃', '✨'];
+        
+        function createFloatingFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'floating-flower';
+            flower.textContent = flowerIcons[Math.floor(Math.random() * flowerIcons.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = (Math.random() * 5 + 8) + 's'; // 8-13 detik
+            flower.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            
+            flowerContainer.appendChild(flower);
+            
+            // Bersihkan elemen lama agar memori aman
+            setTimeout(() => {
+                flower.remove();
+            }, 13000);
+        }
+        // Spawn beruntun di awal, lalu looping bertahap
+        for(let i=0; i<15; i++) {
+            setTimeout(createFloatingFlower, Math.random() * 5000);
+        }
+        setInterval(createFloatingFlower, 1000);
+
+        // --- FITUR REAL-TIME CLOCK & DATE KINI ---
+        function updateLiveDate() {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            document.getElementById('current-date').textContent = today.toLocaleDateString('id-ID', options);
+        }
+        updateLiveDate();
+
+        // --- SISTEM DASHBOARD TIMER REAL-TIME (TGL LAHIR: 16 JUNI 2003) ---
+        const birthDate = new Date('2003-06-16T00:00:00');
+        
+        function calculateLiveAge() {
+            const now = new Date();
+            const diffTime = now - birthDate;
+            
+            // Hitungan Matematika Standar Waktu Global
+            const totalSeconds = Math.floor(diffTime / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalDays = Math.floor(totalHours / 24);
+            
+            // Cari Perbedaan Tahun Bersih Struktural
+            let years = now.getFullYear() - birthDate.getFullYear();
+            let birthMonthCheck = now.getMonth() - birthDate.getMonth();
+            if (birthMonthCheck < 0 || (birthMonthCheck === 0 && now.getDate() < birthDate.getDate())) {
+                years--;
+            }
+            
+            // Masukkan data kalkulasi murni ke Elemen Web DOM
+            document.getElementById('years-val').textContent = years;
+            document.getElementById('days-val').textContent = totalDays;
+            document.getElementById('hours-val').textContent = totalHours % 24;
+            document.getElementById('mins-val').textContent = totalMinutes % 60;
+            document.getElementById('secs-val').textContent = totalSeconds % 60;
+        }
+        setInterval(calculateLiveAge, 1000);
+        calculateLiveAge(); // Eksekusi langsung pertama kali
+
+        // --- SISTEM CONFETTI UNGU & EMAS ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#DCD6F7', '#A6B1E1', '#F4EEFF', '#E8DFF5', '#D4AF37', '#F3E5AB'];
+
+        function initConfetti(count) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedX: Math.random() * 2 - 1,
+                    speedY: Math.random() * 3 + 2,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 4 - 2
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                ctx.save();
+                ctx.translate(p.x + p.size/2, p.y + p.size/2);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                
+                if(i % 2 === 0) {
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size/2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                ctx.restore();
+
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.rotation += p.rotationSpeed;
+
+                if (p.y > canvas.height) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+        
+        initConfetti(30);
+        animateConfetti();
+        
+        setInterval(() => {
+            if(particles.length < 40) {
+                initConfetti(10);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
